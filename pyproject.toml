@@ -1,0 +1,18 @@
+[project]
+name = "tools"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["Pillow", "numpy", "pillow-heif", "yt-dlp"]
+
+[project.scripts]
+imgconv = "tools.imgconv:main"
+recolor = "tools.recolor:main"
+vid2gif = "tools.vid2gif:main"
+ytclip = "tools.ytclip:main"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+

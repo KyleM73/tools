@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Media (test inputs/outputs) — kept locally, NOT tracked or backed up (per STORAGE_PLAN.md)
+*.gif
+*.mp4
+*.mov
+*.m4v
+*.mk4
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.pdf
+*.svg
+.DS_Store
