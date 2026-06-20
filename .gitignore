@@ -9,7 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Media (test inputs/outputs) — kept locally, NOT tracked or backed up (per STORAGE_PLAN.md)
+# Media (test inputs/outputs)
+media/
 *.gif
 *.mp4
 *.mov
