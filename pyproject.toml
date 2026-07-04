@@ -10,6 +10,7 @@ dependencies = ["Pillow", "numpy", "pillow-heif", "yt-dlp"]
 imgconv = "tools.imgconv:main"
 recolor = "tools.recolor:main"
 vid2gif = "tools.vid2gif:main"
+vid2mp3 = "tools.vid2mp3:main"
 ytclip = "tools.ytclip:main"
 
 [build-system]
