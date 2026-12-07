@@ -40,6 +40,20 @@ def download(url: str, output: str, quality: str = "720", start: str | None = No
         sys.exit(1)
 
 
+def resolve_filename(url: str, template: str) -> str:
+    """Ask yt-dlp to expand an output template (e.g. %(title)s.gif) into a sanitized filename."""
+    result = subprocess.run(
+        ["yt-dlp", "--skip-download", "--print", "filename", "-o", template, url],
+        capture_output=True, text=True,
+    )
+    lines = result.stdout.strip().splitlines()
+    if result.returncode != 0 or not lines:
+        print(result.stderr, file=sys.stderr)
+        print("Error: could not resolve video title", file=sys.stderr)
+        sys.exit(1)
+    return lines[-1]
+
+
 def main():
     parser = argparse.ArgumentParser(description="Download YouTube video as MP4 or GIF")
     parser.add_argument("url", help="YouTube URL")
@@ -60,6 +74,10 @@ def main():
         output = f"%(title)s{ext}"
 
     if args.gif:
+        # The GIF is written by our own converter, not yt-dlp, so the title
+        # template must be expanded up front.
+        if not args.output:
+            output = resolve_filename(args.url, output)
         # Download to a temp mp4 first, then convert
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_mp4 = str(Path(tmpdir) / "clip.mp4")
